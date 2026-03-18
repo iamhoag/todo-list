@@ -3,48 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>To-Do List</title>
-    <style>
-        body {
-            font-family: Arial;
-            background: #f4f4f4;
-            text-align: center;
-        }
-        .container {
-            width: 400px;
-            margin: 50px auto;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        input {
-            padding: 8px;
-            margin: 5px;
-        }
-        button {
-            padding: 8px 15px;
-            cursor: pointer;
-        }
-        ul {
-            list-style: none;
-            padding: 0;
-        }
-        li {
-            margin: 10px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .done {
-            text-decoration: line-through;
-            color: gray;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="container">
-    <h2>To-Do List 📝</h2>
+    <h2>To-Do List ✨</h2>
 
     <input type="text" id="task" placeholder="Nhập công việc">
     <input type="date" id="deadline">
@@ -73,19 +37,23 @@ function addTask() {
     span.innerText = task + " (Hạn: " + deadline + ")";
 
     checkbox.onclick = function () {
-        if (checkbox.checked) {
-            span.classList.add("done");
-        } else {
-            span.classList.remove("done");
-        }
+        span.classList.toggle("done");
+    };
+
+    let delBtn = document.createElement("button");
+    delBtn.innerText = "X";
+    delBtn.className = "delete";
+
+    delBtn.onclick = function () {
+        li.remove();
     };
 
     li.appendChild(checkbox);
     li.appendChild(span);
+    li.appendChild(delBtn);
 
     document.getElementById("list").appendChild(li);
 
-    // reset input
     document.getElementById("task").value = "";
     document.getElementById("deadline").value = "";
 }
